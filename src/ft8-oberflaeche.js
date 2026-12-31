@@ -173,7 +173,7 @@ function zones(){zeigRufe();const d=link?freq(0):wantHz(),s=link?sense():1,now=M
 function drawFt(){const tx=keyed==='ft8';feldZeile($('ftDx'),ft.dx||(ft.cq&&ft.on?'CQ-Ruf läuft':'Keine Gegenstation'),ft.dx?ft.dxGrid:'',ft.dx?[landTxt(ft.dx),kmTxt(ft.dxGrid)&&'≈ '+kmTxt(ft.dxGrid)+' km'].filter(Boolean).join('  '):'');
   $('ftNext').textContent=ft.next?(tx?'Sendet: ':'Als Nächstes: ')+ft.next+(ft.tries||ft.cq&&!ft.dx?`  (Versuch ${Math.min(ft.tries+1,maxTry())} von ${maxTry()})`:''):'';$('ftInfo').textContent=ft.info;
   $('ftNext').classList.toggle('live',tx);$('ftStop').disabled=!ft.on;$('ftCq').classList.toggle('on',ft.on&&ft.cq);$('ftTxf').value!==''+ft.txf&&document.activeElement!==$('ftTxf')&&($('ftTxf').value=ft.txf);
-  $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, wird vor dem Senden auf ${fmt(wantHz())} DATA-U gestellt`):'';
+  $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, sendet auf ${fmt(wantHz())} DATA-U`):'';
   $('armF').checked=$('arm').checked;$('armF').disabled=!link;const x=$('wfTx');x.style.left=(sense()<0?1-ft.txf/WF_MAX:ft.txf/WF_MAX)*100+'%';x.style.width=50/WF_MAX*100+'%'}
 function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{},`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} `,feldLink(q.grid),`  ${q.rs}/${q.rr}${kmTxt(q.grid,q.mg)&&'  ≈ '+kmTxt(q.grid,q.mg)+' km'}`)));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
 const bandOf=f=>{const m=f/1e6;return[[1.8,2,'160m'],[3.5,4,'80m'],[5,5.5,'60m'],[7,7.3,'40m'],[10,10.2,'30m'],[14,14.4,'20m'],[18,18.2,'17m'],[21,21.5,'15m'],[24.8,25,'12m'],[28,29.7,'10m'],[50,54,'6m'],[70,71,'4m'],[144,148,'2m'],[420,450,'70cm']].find(b=>m>=b[0]&&m<=b[1])?.[2]||''};
@@ -227,7 +227,8 @@ leistung($('pwF'));$('mAlc').append(MTR.RM4.el);$('mPo').append(MTR.RM5.el,MTR.R
 /*@@gemeinsam/swr-messung.js@@*/
 /* --- Erklärungen zum Anklicken --- */
 const TIPS=[
- [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche FT8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m.',1],
+ [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche FT8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m. Steht das Gerät woanders, stellt die App es vor dem Senden darauf zurück.',1],
+ [$('wfTip'),'Wasserfall',()=>'Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.'+(rigName==='FTX-1'?' Die Frequenzen gelten für MAIN.':'')],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('wfCalls').parentElement,'Rufzeichen im Wasserfall','Zeigt an jedem Signal, wer es ist. Der Strich am Schild markiert die Tonhöhe. Hell: sendet in diesem Durchgang. Blass: hört gerade. Grün ruft CQ, Rot ruft dich, Orange ist deine Gegenstation. Ein neues Signal bekommt sein Schild am Ende des Durchgangs, wenn es dekodiert ist.'],
  [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
@@ -253,7 +254,7 @@ const TIPS=[
  [$('ftCount').parentElement,'Log','Fertige QSOs landen hier von selbst und bleiben in diesem Browser gespeichert. Mit „ADIF speichern“ nimmst du sie in andere Logprogramme mit. „ADIF laden“ übernimmt FT8-QSOs aus einer Datei, zum Beispiel wenn du den Browser oder den Computer wechselst. Doppelte erkennt die App.']];
 let tipBtn=null;const tip=$('tip'),hideTip=()=>{if(tipBtn){tipBtn.setAttribute('aria-expanded','false');tipBtn=null;tip.hidden=true}};
 for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',className:'q',textContent:'?'});b.setAttribute('aria-label','Erklärung: '+name);b.setAttribute('aria-expanded','false');
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();if(tipBtn===b)return hideTip();hideTip();tipBtn=b;b.setAttribute('aria-expanded','true');tip.replaceChildren(mk('b',{textContent:name}),text);tip.hidden=false;
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();if(tipBtn===b)return hideTip();hideTip();tipBtn=b;b.setAttribute('aria-expanded','true');tip.replaceChildren(mk('b',{textContent:name}),typeof text==='function'?text():text);tip.hidden=false;
     const q=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,q.left-20)),below=q.bottom+8+h<innerHeight||q.top<h+16;tip.style.left=x+scrollX+'px';tip.style.top=(below?q.bottom+8:q.top-h-8)+scrollY+'px'};
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});

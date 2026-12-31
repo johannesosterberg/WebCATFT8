@@ -42,9 +42,9 @@ main,header{max-width:1320px;margin:auto;padding-left:16px;padding-right:16px}
 footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
 #ftRows .land{text-align:left;white-space:nowrap;padding-left:10px}#ftRows .cl{width:62px}#ftRows .cf{width:52px}#ftRows .ck{width:58px}
 @media(max-width:600px){#ftRows col:nth-child(2),#ftRows col:nth-child(3),#ftRows th:nth-child(2),#ftRows th:nth-child(3),#ftRows td:nth-child(2),#ftRows td:nth-child(3){display:none}}
-#wfRuf{position:absolute;top:70px;left:0;right:0;height:200px;overflow:hidden;pointer-events:none}#wfRuf span{position:absolute;box-sizing:border-box;height:15px;line-height:15px;padding:0 3px 0 4px;border-left:2px solid currentColor;border-radius:0 3px 3px 0;background:rgba(12,14,15,.78);color:#f4f2ec;font:600 12px/15px system-ui,sans-serif;white-space:nowrap}
+#wfRuf{position:absolute;top:70px;left:0;right:0;height:var(--fall);overflow:hidden;pointer-events:none}#wfRuf span{position:absolute;box-sizing:border-box;height:15px;line-height:15px;padding:0 3px 0 4px;border-left:2px solid currentColor;border-radius:0 3px 3px 0;background:rgba(12,14,15,.78);color:#f4f2ec;font:600 12px/15px system-ui,sans-serif;white-space:nowrap}
 #wfRuf .links{padding:0 4px 0 3px;border-left:0;border-right:2px solid currentColor;border-radius:3px 0 0 3px}#wfRuf .cq{color:#8fe0a0}#wfRuf .me{color:#fff;background:#b3352a}#wfRuf .dx{color:var(--acc-ink);background:var(--acc)}#wfRuf .hoert:not(.me):not(.dx){opacity:.5}
-#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:56px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;top:14px;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:35px;background:#6b4a17;color:#ffe9c4}#wfUse .st{top:0;height:11px;padding:0;border-radius:2px;background:#8b959b}#wfUse .cq{background:#7cc48a}#wfUse .me{background:var(--tx)}
+#wfZone span{position:absolute;top:0;height:calc(70px + var(--fall));border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:56px;font-size:12px;margin-top:3px}#wfUse:not(:has(.ot)){height:36px}#wfUse span{position:absolute;top:14px;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:35px;background:#6b4a17;color:#ffe9c4}#wfUse .st{top:0;height:11px;padding:0;border-radius:2px;background:#8b959b}#wfUse .cq{background:#7cc48a}#wfUse .me{background:var(--tx)}
 .msgx{max-width:1088px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 /*@@gemeinsam/band-uebersichten.css@@*/
 /*@@gemeinsam/symbole.css@@*/
@@ -74,24 +74,20 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <li class="np">Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
       </ol>
     </section>
-  <div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">FT8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
+  <div class="kopfz"><div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">FT8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
+    <div class="uhr"><strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button><div class="uhrinfo"><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button></div></div></div>
   <section class="panel" id="wf">
     <div class="wfbar"><button id="wfGo" class="on">Empfang starten</button>
       <label>Kontrast<input type="range" id="wfCon" min="20" max="80" value="50"></label>
       <label><input type="checkbox" id="wfCalls"> Rufzeichen zeigen</label>
       <span id="wfRead"></span></div>
     <div id="wfBox" hidden><canvas id="wfSpec" width="1024" height="70"></canvas><canvas id="wfFall" width="1024" height="200" role="img" aria-label="Wasserfall des Empfangstons"></canvas><div id="wfZone"></div><div id="wfRuf" class="raw" aria-hidden="true"></div><div id="wfTx"></div><div id="wfUse"></div><div id="wfLine" hidden></div><div id="wfAxis"></div></div>
-    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.<span class="fx"> Die Frequenzen gelten für MAIN.</span></p>
+    <div class="wfs"><span id="ftStat" role="status"></span><span id="wfTip">Farben und Klicks</span></div>
   </section>
   <div id="viewFt">
-    <section class="panel ftbar">
-      <div class="uhr"><strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button><div class="uhrinfo"><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button></div></div>
-      <label>Band <select id="ftBand"></select></label>
-      <span id="ftRig"></span><span id="ftStat"></span>
-    </section>
     <div class="ftgrid">
       <div>
-        <section class="panel">
+        <section class="panel cMeld">
           <div class="wfbar"><h2>Empfangene Meldungen <span id="ftRowsBand"></span></h2><label style="margin-left:auto"><input type="checkbox" id="ftOnlyCq"> nur CQ</label></div>
           <div class="rows"><table id="ftRows"><colgroup><col style="width:46px"><col style="width:46px"><col style="width:56px"><col class="cl"><col class="cf"><col class="ck"><col></colgroup><thead><tr><th>dB</th><th>DT</th><th>Hz</th><th class="land">Land</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Meldung (anklicken zum Antworten)</th></tr></thead></table></div>
         </section>
@@ -99,15 +95,19 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <section class="panel"><h2>Log (<span id="ftCount">0</span>)</h2><div id="ftLog" class="mono"></div><div class="btns" style="margin-top:8px"><button id="ftAdif">ADIF speichern</button><button id="ftLad" class="sy-laden">ADIF laden</button></div><input type="file" id="ftDatei" accept=".adi,.adif" hidden><p class="hint" id="ftLadInfo" role="status"></p></section>
       </div>
       <div>
-        <section class="panel">
+        <section class="panel cFunk">
           <h2>Funkbetrieb</h2>
-          <div class="two"><label>Mein Rufzeichen<input type="text" id="myCall" autocomplete="off" spellcheck="false"></label><div><label for="myGrid">Mein Feld</label><div class="loc"><input type="text" id="myGrid" autocomplete="off" spellcheck="false" placeholder="z. B. JO62"><button type="button" id="gridGo" title="Per Standort ermitteln" aria-label="Mein Feld per Standort ermitteln"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button></div></div></div>
-          <p class="hint" id="gridInfo" role="status"></p>
+          <label class="row bandw">Band<select id="ftBand"></select></label><p id="ftRig"></p>
           <label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label>
           <div class="btns"><button id="ftCq">CQ rufen</button><button id="ftStop">Stopp</button></div>
-          <div class="cqo"><label class="row">CQ rufen, höchstens<select id="cqMax"></select></label><label class="arm"><input type="checkbox" id="cqAgain"> Nach einem QSO weiter CQ rufen</label></div>
           <div id="ftDx"></div><div id="ftNext"></div><div id="ftInfo" role="status"></div>
+          <div class="cqo"><label class="row">CQ rufen, höchstens<select id="cqMax"></select></label><label class="arm"><input type="checkbox" id="cqAgain"> Nach einem QSO weiter CQ rufen</label></div>
           <details id="ftSentBox"><summary>Zuletzt gesendet</summary><div id="ftSent" class="mono"></div></details>
+        </section>
+        <section class="panel">
+          <h2>Meine Station</h2>
+          <div class="two"><label>Mein Rufzeichen<input type="text" id="myCall" autocomplete="off" spellcheck="false"></label><div><label for="myGrid">Mein Feld</label><div class="loc"><input type="text" id="myGrid" autocomplete="off" spellcheck="false" placeholder="z. B. JO62"><button type="button" id="gridGo" title="Per Standort ermitteln" aria-label="Mein Feld per Standort ermitteln"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button></div></div></div>
+          <p class="hint" id="gridInfo" role="status"></p>
         </section>
         <section class="panel chain">
           <h2>Sendesignal</h2>

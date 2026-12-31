@@ -31,7 +31,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebCATFT8</title>
 <style>
-:root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a}
+:root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a;--fall:150px}
+/* Niedriges Fenster: flacher Wasserfall, damit Meldungen und Knöpfe ohne Scrollen zu sehen sind */
+@media(min-height:1000px){:root{--fall:200px}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;padding-bottom:12px}
@@ -63,7 +65,6 @@ button:disabled,input:disabled,select:disabled{opacity:.4;cursor:not-allowed}
 summary{cursor:pointer;min-height:28px}
 .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
 .ear{display:inline-flex;gap:8px;align-items:center}.ear input{width:110px;accent-color:var(--acc)}
-.ftbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:14px;color:var(--dim)}
 #ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:92px}#ftClock{color:#ff9c91}
 .prog{width:140px;height:8px;background:var(--well);border-radius:2px;overflow:hidden}.prog b{display:block;height:100%;background:var(--ok)}.prog b.tx{background:var(--tx)}
 .ftgrid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:12px 0 24px;align-items:start}.ftgrid>*{min-width:0}
@@ -86,7 +87,7 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 #ftDx{font-size:20px;font-weight:650;margin-top:14px}#ftNext{min-height:22px;color:var(--acc)}#ftNext.live{color:#ff9c91;font-weight:600}#ftInfo{min-height:22px;font-size:14px}
 .mono{font:13px/1.6 ui-monospace,Menlo,monospace;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 #wfTx{position:absolute;top:0;height:70px;background:rgba(229,72,59,.45);border-left:2px solid var(--tx);pointer-events:none}#wfFall{cursor:crosshair}
-@media(max-width:800px){.ftgrid{grid-template-columns:1fr}.rows{height:360px}}
+@media(max-width:800px){.ftgrid{grid-template-columns:minmax(0,1fr)}.rows{height:360px}.ftgrid>div{display:contents}.ftgrid .panel{margin-top:0}.cFunk{order:-2}.cMeld{order:-1}}
 @media(max-width:480px){.sl{grid-template-columns:1fr}}
 #wf{margin-top:12px}
 .wfbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
@@ -95,14 +96,20 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 #wfRead{margin-left:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 #wfBox{margin-top:10px;position:relative}#wfBox[hidden]{display:none}
 #wfBox canvas{display:block;width:100%;background:var(--well)}
-#wfSpec{height:70px}#wfFall{height:200px}
+#wfSpec{height:70px}#wfFall{height:var(--fall)}
 #wfAxis{position:relative;height:20px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 #wfAxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}#wfAxis span:first-child{transform:none}#wfAxis span:last-child{transform:translateX(-100%)}
-#wfLine{position:absolute;top:0;height:270px;width:1px;background:var(--text);pointer-events:none}
+#wfLine{position:absolute;top:0;height:calc(70px + var(--fall));width:1px;background:var(--text);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.bar b{transition:none}}
 .feld{color:#9d97ff;text-decoration:underline;text-underline-offset:2px}.feld:hover{color:#c5c1ff}
-/* Alles zur Uhr steht zusammen. Der Platz ist fest, damit sich das Band daneben nicht verschiebt, wenn der Text wechselt. */
-.uhr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.uhr .prog{width:110px}.uhrinfo{display:flex;align-items:center;gap:8px;width:375px;min-height:36px;line-height:18px}@media(max-width:560px){.uhrinfo{width:100%}}
+/* Reiter links, Uhr rechts daneben. Die Uhrzeit steht ganz außen, der wechselnde Text wächst nach links: So bleiben Uhrzeit und „UTC abgleichen“ an ihrem Platz. */
+.kopfz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}.kopfz .tabs{margin:0 0 -1px;border:0}
+.uhr{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:18px;color:var(--dim)}.uhr .prog{width:110px}.uhr button{min-height:32px;padding-top:4px;padding-bottom:4px}.uhrinfo{display:flex;align-items:center;gap:8px;min-height:32px}
+@media(max-width:1080px){.kopfz{border:0}.kopfz .tabs{flex:1 0 100%;margin:0;border-bottom:1px solid var(--line)}.uhr{flex-direction:row;padding-top:8px}}@media(max-width:900px){.uhrinfo{flex:1 0 100%}}
+/* Band mit der Anzeige, worauf das Funkgerät gerade steht. Eine feste Zeile, damit darunter nichts rutscht. */
+.bandw{font-size:15px}.bandw select{min-width:0;flex:0 1 auto}#ftRig{height:18px;margin:5px 0 8px;font-size:13px;line-height:18px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+/* Unter dem Wasserfall: links der Stand des Empfangs, rechts die Erklärung */
+.wfs{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;min-height:24px;margin-top:6px;font-size:13px;color:var(--dim)}#wfTip{white-space:nowrap}#wfBox[hidden]+.wfs{display:none}
 .hinweis{max-width:720px;margin:8px auto 0;line-height:1.5}
 main,header{max-width:1320px;margin:auto;padding-left:16px;padding-right:16px}
 .cqo{margin:10px 0 14px}.cqo .arm,.opts .arm{margin:6px 0 0}:is(.opts,.cqo) .arm input{accent-color:var(--acc)}.opts div>.arm:first-child{margin-top:0}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}.btns{display:flex;flex-wrap:wrap;gap:6px}
@@ -113,9 +120,9 @@ main,header{max-width:1320px;margin:auto;padding-left:16px;padding-right:16px}
 footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
 #ftRows .land{text-align:left;white-space:nowrap;padding-left:10px}#ftRows .cl{width:62px}#ftRows .cf{width:52px}#ftRows .ck{width:58px}
 @media(max-width:600px){#ftRows col:nth-child(2),#ftRows col:nth-child(3),#ftRows th:nth-child(2),#ftRows th:nth-child(3),#ftRows td:nth-child(2),#ftRows td:nth-child(3){display:none}}
-#wfRuf{position:absolute;top:70px;left:0;right:0;height:200px;overflow:hidden;pointer-events:none}#wfRuf span{position:absolute;box-sizing:border-box;height:15px;line-height:15px;padding:0 3px 0 4px;border-left:2px solid currentColor;border-radius:0 3px 3px 0;background:rgba(12,14,15,.78);color:#f4f2ec;font:600 12px/15px system-ui,sans-serif;white-space:nowrap}
+#wfRuf{position:absolute;top:70px;left:0;right:0;height:var(--fall);overflow:hidden;pointer-events:none}#wfRuf span{position:absolute;box-sizing:border-box;height:15px;line-height:15px;padding:0 3px 0 4px;border-left:2px solid currentColor;border-radius:0 3px 3px 0;background:rgba(12,14,15,.78);color:#f4f2ec;font:600 12px/15px system-ui,sans-serif;white-space:nowrap}
 #wfRuf .links{padding:0 4px 0 3px;border-left:0;border-right:2px solid currentColor;border-radius:3px 0 0 3px}#wfRuf .cq{color:#8fe0a0}#wfRuf .me{color:#fff;background:#b3352a}#wfRuf .dx{color:var(--acc-ink);background:var(--acc)}#wfRuf .hoert:not(.me):not(.dx){opacity:.5}
-#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:56px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;top:14px;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:35px;background:#6b4a17;color:#ffe9c4}#wfUse .st{top:0;height:11px;padding:0;border-radius:2px;background:#8b959b}#wfUse .cq{background:#7cc48a}#wfUse .me{background:var(--tx)}
+#wfZone span{position:absolute;top:0;height:calc(70px + var(--fall));border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:56px;font-size:12px;margin-top:3px}#wfUse:not(:has(.ot)){height:36px}#wfUse span{position:absolute;top:14px;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:35px;background:#6b4a17;color:#ffe9c4}#wfUse .st{top:0;height:11px;padding:0;border-radius:2px;background:#8b959b}#wfUse .cq{background:#7cc48a}#wfUse .me{background:var(--tx)}
 .msgx{max-width:1088px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 /* Drei Bereiche: Betrieb auf den Bändern, wer hört mich, wer ist auf welchem Band. Die Tabellen richten sich nach ihrer eigenen Breite, nicht nach der des Fensters. */
 .rows:has(:is(#nbRows,#hmRows,#bdRows)){container-type:inline-size}#bdRows .land{text-align:left;white-space:nowrap;padding-left:10px}.rows:has(#nbRows){height:auto}#nbRows .c1{width:74px}#nbRows .c3{width:124px}#nbRows .c4{width:112px}#nbRows th,#nbRows td{text-align:left;white-space:nowrap;height:28px;padding:1px 8px}#nbRows button{white-space:nowrap;min-height:26px;padding:1px 8px;border-radius:5px;background:#2a2f33;font-size:13px}#nbRows button:hover:not(:disabled){background:#3a4247}#nbRows .da button{background:#2f5a3a;color:#e6f5e9}
@@ -212,24 +219,20 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <li class="np">Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
       </ol>
     </section>
-  <div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">FT8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
+  <div class="kopfz"><div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">FT8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
+    <div class="uhr"><strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button><div class="uhrinfo"><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button></div></div></div>
   <section class="panel" id="wf">
     <div class="wfbar"><button id="wfGo" class="on">Empfang starten</button>
       <label>Kontrast<input type="range" id="wfCon" min="20" max="80" value="50"></label>
       <label><input type="checkbox" id="wfCalls"> Rufzeichen zeigen</label>
       <span id="wfRead"></span></div>
     <div id="wfBox" hidden><canvas id="wfSpec" width="1024" height="70"></canvas><canvas id="wfFall" width="1024" height="200" role="img" aria-label="Wasserfall des Empfangstons"></canvas><div id="wfZone"></div><div id="wfRuf" class="raw" aria-hidden="true"></div><div id="wfTx"></div><div id="wfUse"></div><div id="wfLine" hidden></div><div id="wfAxis"></div></div>
-    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.<span class="fx"> Die Frequenzen gelten für MAIN.</span></p>
+    <div class="wfs"><span id="ftStat" role="status"></span><span id="wfTip">Farben und Klicks</span></div>
   </section>
   <div id="viewFt">
-    <section class="panel ftbar">
-      <div class="uhr"><strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button><div class="uhrinfo"><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button></div></div>
-      <label>Band <select id="ftBand"></select></label>
-      <span id="ftRig"></span><span id="ftStat"></span>
-    </section>
     <div class="ftgrid">
       <div>
-        <section class="panel">
+        <section class="panel cMeld">
           <div class="wfbar"><h2>Empfangene Meldungen <span id="ftRowsBand"></span></h2><label style="margin-left:auto"><input type="checkbox" id="ftOnlyCq"> nur CQ</label></div>
           <div class="rows"><table id="ftRows"><colgroup><col style="width:46px"><col style="width:46px"><col style="width:56px"><col class="cl"><col class="cf"><col class="ck"><col></colgroup><thead><tr><th>dB</th><th>DT</th><th>Hz</th><th class="land">Land</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Meldung (anklicken zum Antworten)</th></tr></thead></table></div>
         </section>
@@ -254,15 +257,19 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <section class="panel"><h2>Log (<span id="ftCount">0</span>)</h2><div id="ftLog" class="mono"></div><div class="btns" style="margin-top:8px"><button id="ftAdif">ADIF speichern</button><button id="ftLad" class="sy-laden">ADIF laden</button></div><input type="file" id="ftDatei" accept=".adi,.adif" hidden><p class="hint" id="ftLadInfo" role="status"></p></section>
       </div>
       <div>
-        <section class="panel">
+        <section class="panel cFunk">
           <h2>Funkbetrieb</h2>
-          <div class="two"><label>Mein Rufzeichen<input type="text" id="myCall" autocomplete="off" spellcheck="false"></label><div><label for="myGrid">Mein Feld</label><div class="loc"><input type="text" id="myGrid" autocomplete="off" spellcheck="false" placeholder="z. B. JO62"><button type="button" id="gridGo" title="Per Standort ermitteln" aria-label="Mein Feld per Standort ermitteln"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button></div></div></div>
-          <p class="hint" id="gridInfo" role="status"></p>
+          <label class="row bandw">Band<select id="ftBand"></select></label><p id="ftRig"></p>
           <label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label>
           <div class="btns"><button id="ftCq">CQ rufen</button><button id="ftStop">Stopp</button></div>
-          <div class="cqo"><label class="row">CQ rufen, höchstens<select id="cqMax"></select></label><label class="arm"><input type="checkbox" id="cqAgain"> Nach einem QSO weiter CQ rufen</label></div>
           <div id="ftDx"></div><div id="ftNext"></div><div id="ftInfo" role="status"></div>
+          <div class="cqo"><label class="row">CQ rufen, höchstens<select id="cqMax"></select></label><label class="arm"><input type="checkbox" id="cqAgain"> Nach einem QSO weiter CQ rufen</label></div>
           <details id="ftSentBox"><summary>Zuletzt gesendet</summary><div id="ftSent" class="mono"></div></details>
+        </section>
+        <section class="panel">
+          <h2>Meine Station</h2>
+          <div class="two"><label>Mein Rufzeichen<input type="text" id="myCall" autocomplete="off" spellcheck="false"></label><div><label for="myGrid">Mein Feld</label><div class="loc"><input type="text" id="myGrid" autocomplete="off" spellcheck="false" placeholder="z. B. JO62"><button type="button" id="gridGo" title="Per Standort ermitteln" aria-label="Mein Feld per Standort ermitteln"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button></div></div></div>
+          <p class="hint" id="gridInfo" role="status"></p>
         </section>
         <section class="panel chain">
           <h2>Sendesignal</h2>
@@ -681,7 +688,10 @@ Senden ist nicht mehr freigegeben. => Transmitting is no longer enabled.
 Uhr ausgeglichen ({}) => Clock corrected ({})
 Gilt bis zum Neuladen der Seite => Applies until the page is reloaded
 Hier senden auch {}-Stationen, diese App kann sie nicht lesen => {} stations also transmit here, this app cannot read them
-{}, wird vor dem Senden auf {} DATA-U gestellt => {}, will be set to {} DATA-U before transmitting
+{}, sendet auf {} DATA-U => {}, transmits on {} DATA-U
+Farben und Klicks => Colours and clicks
+Wasserfall => Waterfall
+Steht das Gerät woanders, stellt die App es vor dem Senden darauf zurück. => If the radio is set elsewhere, the app returns it there before transmitting.
 Verbinde zuerst das Funkgerät. => Connect the radio first.
 Senden für die Einrichtung gestoppt. => Transmission stopped for setup.
 Wird übertragen … => Sending …
@@ -1745,7 +1755,7 @@ function zones(){zeigRufe();const d=link?freq(0):wantHz(),s=link?sense():1,now=M
 function drawFt(){const tx=keyed==='ft8';feldZeile($('ftDx'),ft.dx||(ft.cq&&ft.on?'CQ-Ruf läuft':'Keine Gegenstation'),ft.dx?ft.dxGrid:'',ft.dx?[landTxt(ft.dx),kmTxt(ft.dxGrid)&&'≈ '+kmTxt(ft.dxGrid)+' km'].filter(Boolean).join('  '):'');
   $('ftNext').textContent=ft.next?(tx?'Sendet: ':'Als Nächstes: ')+ft.next+(ft.tries||ft.cq&&!ft.dx?`  (Versuch ${Math.min(ft.tries+1,maxTry())} von ${maxTry()})`:''):'';$('ftInfo').textContent=ft.info;
   $('ftNext').classList.toggle('live',tx);$('ftStop').disabled=!ft.on;$('ftCq').classList.toggle('on',ft.on&&ft.cq);$('ftTxf').value!==''+ft.txf&&document.activeElement!==$('ftTxf')&&($('ftTxf').value=ft.txf);
-  $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, wird vor dem Senden auf ${fmt(wantHz())} DATA-U gestellt`):'';
+  $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, sendet auf ${fmt(wantHz())} DATA-U`):'';
   $('armF').checked=$('arm').checked;$('armF').disabled=!link;const x=$('wfTx');x.style.left=(sense()<0?1-ft.txf/WF_MAX:ft.txf/WF_MAX)*100+'%';x.style.width=50/WF_MAX*100+'%'}
 function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{},`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} `,feldLink(q.grid),`  ${q.rs}/${q.rr}${kmTxt(q.grid,q.mg)&&'  ≈ '+kmTxt(q.grid,q.mg)+' km'}`)));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
 const bandOf=f=>{const m=f/1e6;return[[1.8,2,'160m'],[3.5,4,'80m'],[5,5.5,'60m'],[7,7.3,'40m'],[10,10.2,'30m'],[14,14.4,'20m'],[18,18.2,'17m'],[21,21.5,'15m'],[24.8,25,'12m'],[28,29.7,'10m'],[50,54,'6m'],[70,71,'4m'],[144,148,'2m'],[420,450,'70cm']].find(b=>m>=b[0]&&m<=b[1])?.[2]||''};
@@ -2069,7 +2079,8 @@ function tab(t){const w=t==='sw';if(w&&ft.on)stopFt('Senden gestoppt, weil du zu
 $('tabFt').onclick=()=>tab('ft');$('tabSw').onclick=()=>tab('sw');for(const[a,b]of[['tabFt','tabSw'],['tabSw','tabFt']])$(a).onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){$(b).focus();$(b).click()}};
 /* --- Erklärungen zum Anklicken --- */
 const TIPS=[
- [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche FT8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m.',1],
+ [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche FT8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m. Steht das Gerät woanders, stellt die App es vor dem Senden darauf zurück.',1],
+ [$('wfTip'),'Wasserfall',()=>'Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.'+(rigName==='FTX-1'?' Die Frequenzen gelten für MAIN.':'')],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('wfCalls').parentElement,'Rufzeichen im Wasserfall','Zeigt an jedem Signal, wer es ist. Der Strich am Schild markiert die Tonhöhe. Hell: sendet in diesem Durchgang. Blass: hört gerade. Grün ruft CQ, Rot ruft dich, Orange ist deine Gegenstation. Ein neues Signal bekommt sein Schild am Ende des Durchgangs, wenn es dekodiert ist.'],
  [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
@@ -2095,7 +2106,7 @@ const TIPS=[
  [$('ftCount').parentElement,'Log','Fertige QSOs landen hier von selbst und bleiben in diesem Browser gespeichert. Mit „ADIF speichern“ nimmst du sie in andere Logprogramme mit. „ADIF laden“ übernimmt FT8-QSOs aus einer Datei, zum Beispiel wenn du den Browser oder den Computer wechselst. Doppelte erkennt die App.']];
 let tipBtn=null;const tip=$('tip'),hideTip=()=>{if(tipBtn){tipBtn.setAttribute('aria-expanded','false');tipBtn=null;tip.hidden=true}};
 for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',className:'q',textContent:'?'});b.setAttribute('aria-label','Erklärung: '+name);b.setAttribute('aria-expanded','false');
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();if(tipBtn===b)return hideTip();hideTip();tipBtn=b;b.setAttribute('aria-expanded','true');tip.replaceChildren(mk('b',{textContent:name}),text);tip.hidden=false;
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();if(tipBtn===b)return hideTip();hideTip();tipBtn=b;b.setAttribute('aria-expanded','true');tip.replaceChildren(mk('b',{textContent:name}),typeof text==='function'?text():text);tip.hidden=false;
     const q=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,q.left-20)),below=q.bottom+8+h<innerHeight||q.top<h+16;tip.style.left=x+scrollX+'px';tip.style.top=(below?q.bottom+8:q.top-h-8)+scrollY+'px'};
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
