@@ -21,7 +21,7 @@ WebCATFT8 wird von der WSJT Development Group weder unterstützt noch empfohlen.
 
 ## Daten, die die App auf Wunsch live abruft
 
-- **Betrieb auf den Bändern und „Wer hört mich?“:** [PSK Reporter](https://pskreporter.info/) von Philip Gladstone, live über [mqtt.pskreporter.info](https://mqtt.pskreporter.info/) von Tom Fanning M0LTE. Die Nutzungsregeln dort verlangen: nur Nötiges abonnieren, sich mit Programmnamen melden, langsam neu verbinden, Quelle nennen. Bei sehr vielen Nutzern soll ein eigener Server die Daten verteilen.
+- **Betrieb auf den Bändern und „Wer hört mich?“:** [PSK Reporter](https://pskreporter.info/) von Philip Gladstone, live über [mqtt.pskreporter.info](https://mqtt.pskreporter.info/) von Tom Fanning M0LTE. Die Nutzungsregeln dort verlangen: nur Nötiges abonnieren, sich mit Programmnamen und möglichst Rufzeichen melden, langsam neu verbinden, Quelle nennen. Bei sehr vielen Nutzern soll ein eigener Server die Daten verteilen.
 
 ## Nachgeschlagen
 
