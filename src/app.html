@@ -97,7 +97,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
       <div>
         <section class="panel cFunk">
           <h2>Funkbetrieb</h2>
-          <label class="row bandw">Band<select id="ftBand"></select></label><p id="ftRig"></p>
+          <div class="geraet"><div><label class="full">Band<select id="ftBand"></select></label><p id="ftRig"></p></div><div><div class="sl" id="pwF" style="grid-template-columns:1fr"></div><div class="txm" id="mPo"></div></div></div>
           <label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label>
           <div class="btns"><button id="ftCq">CQ rufen</button><button id="ftStop">Stopp</button></div>
           <div id="ftDx"></div><div id="ftNext"></div><div id="ftInfo" role="status"></div>
@@ -114,8 +114,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <div class="step"><label class="row">Tonhöhe im Wasserfall (Hz)<input type="text" inputmode="numeric" id="ftTxf"></label></div>
           <div class="step"><label class="full">Tonpegel zum Funkgerät <output id="ftLvlOut"></output><input type="range" id="ftLvl" min="0.5" step="0.5" max="100" value="20"></label>
             <label class="arm" style="margin:4px 0 0"><input type="checkbox" id="ftAuto"> Automatisch einpegeln</label><div class="txm" id="mAlc"></div><p class="hint" id="ftAutoInfo" role="status"></p></div>
-          <div class="step"><div class="sl" id="pwF" style="grid-template-columns:1fr"></div><div class="txm" id="mPo"></div></div>
-          <p class="hint">Diese Anzeigen sind nur während des Sendens aktiv. Bleib dabei am Gerät.</p><div id="txmF" hidden></div>
+          <p class="hint">Die Anzeige ist nur während des Sendens aktiv. Bleib dabei am Gerät.</p><div id="txmF" hidden></div>
         </section>
         <section class="panel">
           <h2>Audiogeräte</h2>
