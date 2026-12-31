@@ -10,7 +10,7 @@ FT8 comes from [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html). WebCATFT8 is a 
 
 ![WebCATFT8 with waterfall, received messages and operating panel, sample data](bilder/ft8.png)
 
-The picture shows sample data with a simulated radio.
+<sub>The picture shows sample data with a simulated radio.</sub>
 
 ## What it does
 

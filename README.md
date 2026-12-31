@@ -10,7 +10,7 @@ FT8 stammt aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html). WebCATFT8 ist e
 
 ![WebCATFT8 mit Wasserfall, empfangenen Meldungen und Funkbetrieb, Beispieldaten](bilder/ft8.png)
 
-Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
+<sub>Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.</sub>
 
 ## Was es kann
 
