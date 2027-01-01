@@ -22,7 +22,7 @@ FT8 comes from [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html). WebCATFT8 is a 
 - **Who is on which band?** Which callsign you heard where during the last 24 hours
 - **Logbook:** saves and loads ADIF files
 - **SWR sweep** across a band, automatic audio level
-- **Country, grid square and approximate distance** for each station. Click the grid square to see it on the map.
+- **Country, grid square and approximate distance** for each station, plus the country of the station it is calling. Click the grid square to see it on the map.
 - German and English user interface
 
 ![Overview of the bands and who hears you, sample data](bilder/baender.png)

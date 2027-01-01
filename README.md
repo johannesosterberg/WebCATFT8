@@ -22,7 +22,7 @@ FT8 stammt aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html). WebCATFT8 ist e
 - **Wer ist auf welchem Band?** Welches Rufzeichen du selbst in den letzten 24 Stunden wo gehört hast
 - **Logbuch:** speichert und lädt ADIF-Dateien
 - **SWR-Messung** über ein Band, Ton pegelt sich selbst ein
-- **Land, Feld und ungefähre Entfernung** zu jeder Station. Ein Klick auf das Feld zeigt es auf der Karte.
+- **Land, Feld und ungefähre Entfernung** zu jeder Station, dazu das Land der Station, an die sie gerade sendet. Ein Klick auf das Feld zeigt es auf der Karte.
 - Oberfläche auf Deutsch und Englisch
 
 ![Übersicht über die Bänder und wer dich hört, Beispieldaten](bilder/baender.png)

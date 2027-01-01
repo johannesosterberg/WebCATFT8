@@ -59,9 +59,9 @@ function gridOf(d){const c=strip(d.de),g=gridIn(d.x);if(!c||c==='...')return'';i
 const drawKm=()=>{for(const e of $('ftRows').querySelectorAll('td[data-g]'))e.textContent=kmTxt(e.dataset.g);zeigBaender();netzFeld();drawFt()};
 function addRow(d,slot){let g=$('ftRows').querySelector(`[data-slot="${slot}"]`);
   if(!g){g=mk('tbody');g.dataset.slot=slot;g.append(mk('tr',{className:'slot'},mk('td',{colSpan:4,textContent:utc(slot*SLOT,1)+' UTC'+(bandNow?'  ·  '+bandNow:'')})));$('ftRows').tHead.after(g);while($('ftRows').tBodies.length>40)$('ftRows').lastChild.remove()}
-  const mine=me.call&&strip(d.to)===me.call,cq=d.to.startsWith('CQ'),b=mk('button',{textContent:d.text,onclick:()=>answer(d,slot)}),g0=gridOf(d),km=mk('td',{className:'km',textContent:kmTxt(g0),title:g0});if(g0)km.dataset.g=g0;
+  const mine=me.call&&strip(d.to)===me.call,cq=d.to.startsWith('CQ'),zl=cq?'':land(d.to),b=mk('button',{textContent:d.text,onclick:()=>answer(d,slot)}),g0=gridOf(d),km=mk('td',{className:'km',textContent:kmTxt(g0),title:g0});if(g0)km.dataset.g=g0;
   if(!d.de||d.de[0]==='<'||strip(d.de)===me.call)b.disabled=true;
-  const tr=mk('tr',{className:(cq?'cq ':'')+(mine?'mine ':'')+(qsos.some(q=>q.call===strip(d.de))?'worked':'')},mk('td',{textContent:d.snr}),mk('td',{textContent:d.dt.toFixed(1)}),mk('td',{textContent:d.f}),mk('td',{className:'land',textContent:landTxt(d.de),title:land(d.de)?landName(land(d.de)):''}),mk('td',{},feldLink(g0)),km,mk('td',{},b));g.append(tr)}
+  const tr=mk('tr',{className:(cq?'cq ':'')+(mine?'mine ':'')+(qsos.some(q=>q.call===strip(d.de))?'worked':'')},mk('td',{textContent:d.snr}),mk('td',{textContent:d.dt.toFixed(1)}),mk('td',{textContent:d.f}),mk('td',{className:'land',textContent:landTxt(d.de),title:land(d.de)?landName(land(d.de)):''}),mk('td',{className:'land ziel',textContent:zl?'→ '+landTxt(d.to):'',title:zl?strip(d.to)+', '+landName(zl):''}),mk('td',{},feldLink(g0)),km,mk('td',{},b));g.append(tr)}
 
 /* --- QSO-Automatik --- */
 const say=t=>{ft.info=RN(t);drawFt()};
@@ -231,7 +231,7 @@ const TIPS=[
  [$('wfTip'),'Wasserfall',()=>'Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.'+(rigName==='FTX-1'?' Die Frequenzen gelten für MAIN.':'')],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('wfCalls').parentElement,'Rufzeichen im Wasserfall','Zeigt an jedem Signal, wer es ist. Der Strich am Schild markiert die Tonhöhe. Hell: sendet in diesem Durchgang. Blass: hört gerade. Grün ruft CQ, Rot ruft dich, Orange ist deine Gegenstation. Ein neues Signal bekommt sein Schild am Ende des Durchgangs, wenn es dekodiert ist.'],
- [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
+ [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Ziel: Land der Station, die gerade angefunkt wird. In der Meldung steht ihr Rufzeichen vorne, der Absender dahinter. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
  [document.querySelector('label[for=myGrid]'),'Mein Feld','Dein Standort als vierstelliger Locator, zum Beispiel JO62 für Berlin. Das Symbol daneben ermittelt ihn über den Standort deines Computers. Er wird beim Anrufen mitgesendet.',1],
  [$('armF').parentElement,'Senden freigeben','Ohne dieses Häkchen sendet die App nie. Häkchen weg stoppt eine laufende Sendung sofort. Bei jedem Bandwechsel geht es von selbst aus.'],
  [$('ftStop').parentElement,'CQ rufen','Ruft allgemein und führt das QSO mit der ersten Antwort automatisch zu Ende. Wie oft höchstens gerufen wird, stellst du darunter ein.'],

@@ -119,8 +119,8 @@ main,header{max-width:1320px;margin:auto;padding-left:16px;padding-right:16px}
 #ftHelp{margin-bottom:12px}#ftHelp+.panel{margin-top:0}#ftHelp ol{margin:0;padding-left:22px;max-width:75ch}#ftHelp li{margin:5px 0}#ftCheck{list-style:none;padding:0;margin:0;font-size:14px}#ftCheck .good{color:var(--ok)}#ftCheck .bad{color:#ff9c91}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.two{align-items:end}#myGrid::placeholder{text-transform:none}.loc{display:flex;gap:6px;margin-top:4px}.two .loc input{margin-top:0;min-width:0;flex:1}#gridGo{padding:0;width:40px;flex:none;display:grid;place-items:center}#gridInfo:empty{display:none}.two label,.full{font-size:14px;display:block}.two input,.full select{width:100%;margin-top:4px;accent-color:var(--acc)}#myCall,#myGrid{text-transform:uppercase}
 footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
-#ftRows .land{text-align:left;white-space:nowrap;padding-left:10px}#ftRows .cl{width:62px}#ftRows .cf{width:52px}#ftRows .ck{width:58px}
-@media(max-width:600px){#ftRows col:nth-child(2),#ftRows col:nth-child(3),#ftRows th:nth-child(2),#ftRows th:nth-child(3),#ftRows td:nth-child(2),#ftRows td:nth-child(3){display:none}}
+#ftRows .land{text-align:left;white-space:nowrap;padding-left:10px}#ftRows .cl{width:62px}#ftRows .cz{width:74px}#ftRows .ziel{padding-left:4px}#ftRows .cf{width:52px}#ftRows .ck{width:58px}
+@media(max-width:600px){#ftRows col:nth-child(2),#ftRows col:nth-child(3),#ftRows th:nth-child(2),#ftRows th:nth-child(3),#ftRows td:nth-child(2),#ftRows td:nth-child(3),#ftRows .cz,#ftRows .ziel{display:none}}
 #wfRuf{position:absolute;top:70px;left:0;right:0;height:var(--fall);overflow:hidden;pointer-events:none}#wfRuf span{position:absolute;box-sizing:border-box;height:15px;line-height:15px;padding:0 3px 0 4px;border-left:2px solid currentColor;border-radius:0 3px 3px 0;background:rgba(12,14,15,.78);color:#f4f2ec;font:600 12px/15px system-ui,sans-serif;white-space:nowrap}
 #wfRuf .links{padding:0 4px 0 3px;border-left:0;border-right:2px solid currentColor;border-radius:3px 0 0 3px}#wfRuf .cq{color:#8fe0a0}#wfRuf .me{color:#fff;background:#b3352a}#wfRuf .dx{color:var(--acc-ink);background:var(--acc)}#wfRuf .hoert:not(.me):not(.dx){opacity:.5}
 #wfZone span{position:absolute;top:0;height:calc(70px + var(--fall));border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:56px;font-size:12px;margin-top:3px}#wfUse:not(:has(.ot)){height:36px}#wfUse span{position:absolute;top:14px;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:35px;background:#6b4a17;color:#ffe9c4}#wfUse .st{top:0;height:11px;padding:0;border-radius:2px;background:#8b959b}#wfUse .cq{background:#7cc48a}#wfUse .me{background:var(--tx)}
@@ -235,7 +235,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
       <div>
         <section class="panel cMeld">
           <div class="wfbar"><h2>Empfangene Meldungen <span id="ftRowsBand"></span></h2><label style="margin-left:auto"><input type="checkbox" id="ftOnlyCq"> nur CQ</label></div>
-          <div class="rows"><table id="ftRows"><colgroup><col style="width:46px"><col style="width:46px"><col style="width:56px"><col class="cl"><col class="cf"><col class="ck"><col></colgroup><thead><tr><th>dB</th><th>DT</th><th>Hz</th><th class="land">Land</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Meldung (anklicken zum Antworten)</th></tr></thead></table></div>
+          <div class="rows"><table id="ftRows"><colgroup><col style="width:46px"><col style="width:46px"><col style="width:56px"><col class="cl"><col class="cz"><col class="cf"><col class="ck"><col></colgroup><thead><tr><th>dB</th><th>DT</th><th>Hz</th><th class="land">Land</th><th class="land ziel" title="Land der Station, die gerade angefunkt wird. Bei CQ-Rufen leer.">Ziel</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Meldung (anklicken zum Antworten)</th></tr></thead></table></div>
         </section>
 <section class="panel">
   <div class="wfbar"><h2>Was ist auf den Bändern los?</h2><label style="margin-left:auto" title="Holt laufend, was andere in deiner Gegend hören. Dafür wird dein Feld an mqtt.pskreporter.info übertragen, nicht dein Rufzeichen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="nbLive"> Live von PSK Reporter</label></div>
@@ -546,6 +546,7 @@ Kontrast => Contrast
 Wasserfall des Empfangstons => Waterfall of the received audio
 UTC-Zeit => UTC time
 Uhr ausgleichen => Correct clock
+Uhr => Clock
 nur CQ => CQ only
 Land => Country
 ADIF speichern => Save ADIF
@@ -1033,7 +1034,7 @@ Sendet: {r} => Transmitting: {r}
 Als Nächstes: {r} => Next: {r}
 Bitte starte die App mit „{r}“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist. => Please start the app with “{r}”. Only then does Chrome remember the microphone permission, which is also needed for the audio output.
 Meldungen => Messages
-dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log. => dB: signal strength, −20 is very weak, +5 strong. DT: time offset in seconds, should be close to 0. Hz: tone position in the waterfall. Country: origin according to the sender's call sign. Green is a CQ call, red is addressed to you, struck through is already in the log.
+dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Ziel: Land der Station, die gerade angefunkt wird. In der Meldung steht ihr Rufzeichen vorne, der Absender dahinter. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log. => dB: signal strength, −20 is very weak, +5 strong. DT: time offset in seconds, should be close to 0. Hz: tone position in the waterfall. Country: origin according to the sender's call sign. Target: country of the station being called. In the message its call sign comes first, the sender second. Green is a CQ call, red is addressed to you, struck through is already in the log.
 Fertige QSOs landen hier von selbst und bleiben in diesem Browser gespeichert. Mit ADIF nimmst du sie in andere Logprogramme mit. => Completed QSOs are added here automatically and stay stored in this browser. Use ADIF to take them to other logging programs.
 Die Frequenzen gelten für MAIN. => The frequencies apply to MAIN.
 ADIF laden => Load ADIF
@@ -1045,7 +1046,9 @@ FT8 stammt aus WSJT-X. WebCATFT8 enthält keinen Programmcode daraus. Für das V
 Privates Projekt ohne Verbindung zu den Herstellern oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung. => Private project, not connected with the manufacturers or the WSJT Development Group. No warranty, transmit at your own responsibility.
 Fertige QSOs landen hier von selbst und bleiben in diesem Browser gespeichert. Mit „ADIF speichern“ nimmst du sie in andere Logprogramme mit. „ADIF laden“ übernimmt FT8-QSOs aus einer Datei, zum Beispiel wenn du den Browser oder den Computer wechselst. Doppelte erkennt die App. => Completed QSOs are added here automatically and stay stored in this browser. “Save ADIF” takes them to other logging programs. “Load ADIF” adds FT8 QSOs from a file, for example when you change your browser or computer. The app recognises duplicates.
 Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann. => Click the waterfall to set your transmit tone (red). The small bars below show occupied slots: green is calling CQ, red is calling you. Orange: FT4 or JS8 stations also transmit there, which this app cannot read.
-Quelltext: => Source code:`;
+Quelltext: => Source code:
+Ziel => Target
+Land der Station, die gerade angefunkt wird. Bei CQ-Rufen leer. => Country of the station being called. Empty for CQ calls.`;
 const L10N=(()=>{
   const X=new Map(),T=[],back=new Map(),SKIP='#ftRows tbody,#jsChat .b,#ftLog,#ftSent,#jsCalls,script,style,textarea,#lang,.raw',ATT=['title','aria-label','placeholder'];
   for(const l of EN.split('\n')){const i=l.indexOf(' => ');if(i<0)continue;const d=l.slice(0,i),e=l.slice(i+4);if(/\{[rk]?\}/.test(d))T.push({n:d.replace(/\{[rk]?\}/g,'').length,k:d.match(/\{[rk]?\}/g),e:e.split(/\{[rk]?\}/),r:new RegExp('^'+d.split(/\{[rk]?\}/).map(s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('(.+?)')+'$','s')});else{X.set(d,e);if(!back.has(e))back.set(e,d)}}
@@ -1606,9 +1609,9 @@ function gridOf(d){const c=strip(d.de),g=gridIn(d.x);if(!c||c==='...')return'';i
 const drawKm=()=>{for(const e of $('ftRows').querySelectorAll('td[data-g]'))e.textContent=kmTxt(e.dataset.g);zeigBaender();netzFeld();drawFt()};
 function addRow(d,slot){let g=$('ftRows').querySelector(`[data-slot="${slot}"]`);
   if(!g){g=mk('tbody');g.dataset.slot=slot;g.append(mk('tr',{className:'slot'},mk('td',{colSpan:4,textContent:utc(slot*SLOT,1)+' UTC'+(bandNow?'  ·  '+bandNow:'')})));$('ftRows').tHead.after(g);while($('ftRows').tBodies.length>40)$('ftRows').lastChild.remove()}
-  const mine=me.call&&strip(d.to)===me.call,cq=d.to.startsWith('CQ'),b=mk('button',{textContent:d.text,onclick:()=>answer(d,slot)}),g0=gridOf(d),km=mk('td',{className:'km',textContent:kmTxt(g0),title:g0});if(g0)km.dataset.g=g0;
+  const mine=me.call&&strip(d.to)===me.call,cq=d.to.startsWith('CQ'),zl=cq?'':land(d.to),b=mk('button',{textContent:d.text,onclick:()=>answer(d,slot)}),g0=gridOf(d),km=mk('td',{className:'km',textContent:kmTxt(g0),title:g0});if(g0)km.dataset.g=g0;
   if(!d.de||d.de[0]==='<'||strip(d.de)===me.call)b.disabled=true;
-  const tr=mk('tr',{className:(cq?'cq ':'')+(mine?'mine ':'')+(qsos.some(q=>q.call===strip(d.de))?'worked':'')},mk('td',{textContent:d.snr}),mk('td',{textContent:d.dt.toFixed(1)}),mk('td',{textContent:d.f}),mk('td',{className:'land',textContent:landTxt(d.de),title:land(d.de)?landName(land(d.de)):''}),mk('td',{},feldLink(g0)),km,mk('td',{},b));g.append(tr)}
+  const tr=mk('tr',{className:(cq?'cq ':'')+(mine?'mine ':'')+(qsos.some(q=>q.call===strip(d.de))?'worked':'')},mk('td',{textContent:d.snr}),mk('td',{textContent:d.dt.toFixed(1)}),mk('td',{textContent:d.f}),mk('td',{className:'land',textContent:landTxt(d.de),title:land(d.de)?landName(land(d.de)):''}),mk('td',{className:'land ziel',textContent:zl?'→ '+landTxt(d.to):'',title:zl?strip(d.to)+', '+landName(zl):''}),mk('td',{},feldLink(g0)),km,mk('td',{},b));g.append(tr)}
 
 /* --- QSO-Automatik --- */
 const say=t=>{ft.info=RN(t);drawFt()};
@@ -2083,7 +2086,7 @@ const TIPS=[
  [$('wfTip'),'Wasserfall',()=>'Klick in den Wasserfall legt den Sendeton fest (rot). Die kleinen Balken darunter zeigen belegte Plätze: grün ruft CQ, rot ruft dich. Orange: Dort senden auch FT4- oder JS8-Stationen, die diese App nicht lesen kann.'+(rigName==='FTX-1'?' Die Frequenzen gelten für MAIN.':'')],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('wfCalls').parentElement,'Rufzeichen im Wasserfall','Zeigt an jedem Signal, wer es ist. Der Strich am Schild markiert die Tonhöhe. Hell: sendet in diesem Durchgang. Blass: hört gerade. Grün ruft CQ, Rot ruft dich, Orange ist deine Gegenstation. Ein neues Signal bekommt sein Schild am Ende des Durchgangs, wenn es dekodiert ist.'],
- [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
+ [$('ftRowsBand').parentElement,'Meldungen','dB: Signalstärke, −20 ist sehr schwach, +5 stark. DT: Zeitabweichung in Sekunden, sollte nahe 0 liegen. Hz: Tonhöhe im Wasserfall. Land: Herkunft laut Rufzeichen des Absenders. Ziel: Land der Station, die gerade angefunkt wird. In der Meldung steht ihr Rufzeichen vorne, der Absender dahinter. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Durchgestrichen steht schon im Log.'],
  [document.querySelector('label[for=myGrid]'),'Mein Feld','Dein Standort als vierstelliger Locator, zum Beispiel JO62 für Berlin. Das Symbol daneben ermittelt ihn über den Standort deines Computers. Er wird beim Anrufen mitgesendet.',1],
  [$('armF').parentElement,'Senden freigeben','Ohne dieses Häkchen sendet die App nie. Häkchen weg stoppt eine laufende Sendung sofort. Bei jedem Bandwechsel geht es von selbst aus.'],
  [$('ftStop').parentElement,'CQ rufen','Ruft allgemein und führt das QSO mit der ersten Antwort automatisch zu Ende. Wie oft höchstens gerufen wird, stellst du darunter ein.'],
